@@ -1,0 +1,38 @@
+# Render blueprint for the API (free plan). The database is Neon and the frontend is Vercel; see docs/DEPLOYMENT.md.
+services:
+  - type: web
+    name: applyease-api
+    runtime: python
+    plan: free
+    region: singapore          # pick the region closest to your Neon project and your visitors
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /health   # cheap: does not wake the database
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL        # Neon pooled connection string
+        sync: false
+      - key: DATABASE_URL_DIRECT # Neon direct connection string, used only for migrations
+        sync: false
+      - key: CORS_ORIGINS        # your Vercel address, for example https://applyease.vercel.app
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DISCLOSURE_ENCRYPTION_KEY
+        generateValue: true
+      - key: DEMO_RESET_TOKEN
+        generateValue: true
+      - key: STORAGE_BACKEND     # free hosting has no persistent disk, so resumes live in the database
+        value: db
+      - key: MAX_UPLOAD_MB
+        value: "2"
+      - key: MAX_FILES_PER_USER
+        value: "3"
+      - key: MAX_USERS
+        value: "100"
+      - key: AI_DAILY_LIMIT
+        value: "50"

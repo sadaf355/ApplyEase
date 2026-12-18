@@ -1,0 +1,20 @@
+name: Reset demo data
+# Keeps the public demo tidy and the free database small: wipes what visitors did as the demo candidate and deletes
+# accounts older than 30 days. Needs two repository secrets: API_URL and DEMO_RESET_TOKEN.
+on:
+  schedule:
+    - cron: "17 21 * * *"   # daily, 21:17 UTC
+  workflow_dispatch:
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reset the demo candidate and purge old accounts
+        env:
+          API_URL: ${{ secrets.API_URL }}
+          DEMO_RESET_TOKEN: ${{ secrets.DEMO_RESET_TOKEN }}
+        # The first request may have to wake a sleeping free-tier server, so allow a long wait and retry.
+        run: |
+          curl --fail --silent --show-error --max-time 180 --retry 3 --retry-delay 20 --retry-all-errors \
+            -X POST "$API_URL/__admin__/reset-demo" -H "X-Admin-Token: $DEMO_RESET_TOKEN"
