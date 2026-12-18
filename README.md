@@ -238,10 +238,25 @@ npm run test:a11y          # Playwright + axe-core WCAG 2.2 AA scans
 
 ## 12. Deployment (Free Tiers: Neon + Render + Vercel)
 
-1. **Neon**: Create a PostgreSQL database and copy the `-pooler` connection string (`backend/app/db.py` sets `prepare_threshold=None` for `psycopg` 3).
-2. **Render**: Deploy `backend/` with `ENVIRONMENT=production`, `STORAGE_BACKEND=db`, `JWT_SECRET`, `DISCLOSURE_ENCRYPTION_KEY`, and `DEMO_RESET_TOKEN`.
-3. **Vercel**: Deploy the Vite frontend with `VITE_API_URL` pointing to Render.
-4. **Smoke Test**: `python backend/scripts/smoke.py <API_URL>`.
+1. **Neon**: Create a PostgreSQL database and copy both the `-pooler` connection string (`DATABASE_URL`) and the direct non-pooler connection string (`DATABASE_URL_DIRECT`). `backend/app/db.py` sets `prepare_threshold=None` for `psycopg` 3.
+2. **Render**:
+   - **Python Version**: Set `PYTHON_VERSION=3.12.7` in Render Environment Variables (or keep `.python-version` at the repo root).
+   - **Root Directory**: **Root Directory must be empty**, or change the commands:
+     - With Root Directory **empty** (recommended, matches `render.yaml`):
+       - Build: `pip install -r backend/requirements.txt`
+       - Start: `cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"`
+     - With Root Directory set to **`backend`**:
+       - Build: `pip install -r requirements.txt`
+       - Start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"`
+   - **Environment Variables**: `ENVIRONMENT=production`, `STORAGE_BACKEND=db`, `JWT_SECRET` (32+ chars), `DISCLOSURE_ENCRYPTION_KEY`, `DEMO_RESET_TOKEN`, `CORS_ORIGINS` (`https://...` with no trailing slash).
+3. **Preflight Check**: Run `python backend/scripts/preflight.py` (add `--connect` to test both Neon URLs).
+4. **Vercel**: Deploy the Vite frontend with `VITE_API_URL` pointing to Render.
+5. **Smoke Test**: `python backend/scripts/smoke.py <API_URL>`.
+
+### Troubleshooting First-Start Errors
+- **Missing secrets (`JWT_SECRET`, `DISCLOSURE_ENCRYPTION_KEY`, `DEMO_RESET_TOKEN`)**: In `ENVIRONMENT=production`, the app refuses to start without non-default secrets. Generate them in Render or with `python -c "import secrets; print(secrets.token_urlsafe(32))"`.
+- **`DATABASE_URL` is not PostgreSQL**: Ensure `DATABASE_URL` starts with `postgresql://` (or `postgres://`) rather than `sqlite://`.
+- **Wrong pooled/direct string**: `DATABASE_URL` should use the Neon `-pooler` host; `DATABASE_URL_DIRECT` (used for migrations) must use the non-pooler host.
 
 ---
 
