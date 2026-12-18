@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); min-width: 320px; }
+button, input { font: inherit; }
+button, a { outline-color: var(--focus); outline-offset: 3px; }
+a { color: inherit; text-decoration: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; left: 14px; top: -100px; background: var(--surface); color: var(--ink); padding: 12px 16px; border-radius: 10px; z-index: 1000; box-shadow: var(--shadow); font-weight: 700; }
+.skip-link:focus { top: 14px; }
+html[data-motion='true'] *, html[data-motion='true'] *:before, html[data-motion='true'] *:after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .signature-scene .scene-core { transform: none !important; }
+}

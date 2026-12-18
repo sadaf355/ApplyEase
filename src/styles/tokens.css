@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --action-dark: #a85d12;
+  --ai-dark: #40359d;
+  --focus-ring: #005fcc;
+  --status-danger: #9d4d47;
+  --bg: #f6f7f3;
+  --surface: #ffffff;
+  --surface-subtle: #fbfcf9;
+  --surface-muted: #f1f3ef;
+  --ink: #17201c;
+  --muted: #4d5953;
+  --line: #e1e5df;
+  --green: #16251f;
+  --green-2: #244238;
+  --orange: #ed9639;
+  --orange-soft: #fff0dd;
+  --purple: #6559d6;
+  --purple-soft: #eeeaff;
+  --blue: #4c769a;
+  --blue-soft: #e8f0f7;
+  --success: #218064;
+  --success-soft: #e5f3ee;
+  --focus: var(--focus-ring);
+  --shadow: 0 18px 45px rgba(24, 36, 31, 0.08);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-synthesis: none;
+}
+
+html[data-large='true'] { font-size: 112.5%; }
+html[data-contrast='true'] {
+  --bg: #fff;
+  --surface: #fff;
+  --ink: #000;
+  --muted: #303830;
+  --line: #727a73;
+  --green: #000;
+  --green-2: #102019;
+  --orange: #8a4300;
+  --purple: #3b2fa8;
+  --success: #075c43;
+}
