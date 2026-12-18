@@ -130,6 +130,10 @@ test('Accessibility panel opens from the top bar, Escape closes it and returns f
 
 test('skip link is the first tab stop', async ({ page }) => {
   await signInDemo(page);
+  await page.evaluate(() => {
+    document.body.tabIndex = -1;
+    document.body.focus();
+  });
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused();
 });
@@ -148,7 +152,7 @@ test('profile edits persist and drive completion', async ({ page }) => {
 
 test('settings: sign out returns to login and locks the app again', async ({ page }) => {
   await signInDemo(page, '/settings');
-  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page).toHaveURL(/\/login/);
   await page.goto('/dashboard');
   await expect(page).toHaveURL(/\/login/);
@@ -157,7 +161,7 @@ test('settings: sign out returns to login and locks the app again', async ({ pag
 test('schema-driven wizard changes per job and external jobs use only the Application Kit', async ({ page }) => {
   await signInDemo(page, '/jobs/northstar-ux');
   await expect(page.getByRole('heading', { name: 'UX Research Intern' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Open Application Kit' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open Application Kit', exact: true }).first()).toBeVisible();
   await expect(page.getByRole('link', { name: /Apply with ApplyEase|Start application|Continue application/ })).toHaveCount(0);
   await page.goto('/apply/northstar-ux/1');
   await expect(page.getByText('Step 1 of 6')).toBeVisible();
