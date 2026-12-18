@@ -61,6 +61,9 @@ export function validateAnswer(step: WizardStep, rawValue: string, fileId?: stri
   const value = (rawValue || '').trim();
   if (!value) {
     if (!step.required) return '';
+    if (step.validation?.minLength) {
+      return `Please write a full sentence (${step.validation.minLength} characters or more).`;
+    }
     switch (step.type) {
       case 'file':
         return 'Please add a resume to your profile first.';

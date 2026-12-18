@@ -29,6 +29,7 @@ describe('validation', () => {
   it('gives plain-language errors', () => {
     assert.equal(validateAnswer(step('phone'), ''), 'Please enter a phone number.');
     assert.match(validateAnswer(step('phone'), '123'), /10-digit/);
+    assert.match(validateAnswer(step('why'), ''), /full sentence/);
     assert.match(validateAnswer(step('why'), 'short'), /full sentence/);
     assert.equal(validateAnswer(step('support'), ''), '');
     assert.equal(validateAnswer(step('authorization'), 'Maybe'), 'Please choose one of the answers.');
