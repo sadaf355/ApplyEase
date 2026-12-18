@@ -252,12 +252,8 @@ npm run test:a11y          # Playwright + axe-core WCAG 2.2 AA scans
 
 ---
 
-## 14. Team & License
+## 14. Author & License
 
-**Team (RepoForge 26)**:
-- Farheen Patel (Leader)
-- Shaikh Sadaf Noor
-- Alisha Bano
-- Sanchita Gupta
+**Author**: Shaikh Sadaf Noor (Personal Project)
 
-*License: Pending confirmation of license type and copyright holder.*
+*License: Pending confirmation of license type.*
